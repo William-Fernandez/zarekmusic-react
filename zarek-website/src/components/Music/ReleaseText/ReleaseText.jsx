@@ -1,6 +1,6 @@
 import PageTitle from "../../PageTitle/PageTitle.jsx";
 import DigitalStores from "../DigitalStores/DigitalStores.jsx";
-import imgRelease from "../../../assets/img/Catalogo/grooveIsTheSauceCover.webp";
+import imgRelease from "../../../assets/img/Catalogo/let-it-happen-coverart.webp";
 
 export default function ReleaseText() {
     return (
@@ -8,7 +8,7 @@ export default function ReleaseText() {
             <PageTitle
                 title="New release"
                 textPosition="start"
-                decoration={"decoration-[#FC90AD]"}
+                decoration={"decoration-[#EA6625]"}
             />
             <h3 className="text-2xl text-white mt-3 mb-6 font-bold">
                 Out Now !
@@ -16,23 +16,29 @@ export default function ReleaseText() {
             <div className="h-56 w-56 md:hidden">
                 <img
                     src={imgRelease}
-                    alt="Groove Is The Sauce Cover Art"
+                    alt="Let It Happen Cover Art"
                     className="w-full h-full"
                 />
             </div>
             <p className="text-white mt-3 text-center text-sm md:text-base md:text-start">
-                <strong className="text-[#FC90AD]">
+                <strong className="text-[#EA6625]">
                     {" "}
-                    <em>Groove Is The Sauce</em>
+                    <em>Let It Happen</em>
                 </strong>{" "}
-                is the fifth release on{" "}
-                <strong className="text-[#FC90AD]">MNTRV Records</strong> and
-                marks a new chapter in my journey as a producer. Created with a
-                more instinctive and playful approach, the track reflects my
-                desire to focus on what feels natural in the studio and create
-                music that connects through groove rather than complexity.
-                I&apos;m excited to finally share it and hope you enjoy
-                listening to it as much as I enjoyed making it.
+                is my contribution to{" "}
+                <strong className="text-[#EA6625]">Hot Honey</strong>, a
+                compilation album by Ibiza-based label{" "}
+                <strong className="text-[#EA6625]">Spicy Groove</strong>,
+                created as a celebration of summer and the energy that comes
+                with it. Blending club-ready house grooves with high-energy
+                moments, the track brings a different side of my sound as a
+                producer. It&apos;s also a style I&apos;ve wanted to explore for
+                a long time, so taking on that challenge and finally bringing it
+                to life made this release particularly special to me. At its
+                heart, the track is about embracing the moment, letting go of
+                overthinking and simply enjoying what&apos;s happening around
+                you. I&apos;m really happy to be part of this project and
+                excited to share it with you.
                 <br /> <br />
                 Now available on Beatport, Spotify, Apple Music, Deezer, and all
                 major streaming platforms.

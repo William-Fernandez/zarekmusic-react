@@ -6,7 +6,7 @@ import {
 } from "../../../assets/Utils/animation.js";
 import ReleaseText from "../ReleaseText/ReleaseText.jsx";
 import ImageComponent from "../../ImageComponent/ImageComponent.jsx";
-import goodTimeCover from "../../../assets/img/Catalogo/grooveIsTheSauceCover.webp";
+import letItHappenCover from "../../../assets/img/Catalogo/let-it-happen-coverart.webp";
 
 export default function ReleaseContent() {
     return (
@@ -27,9 +27,9 @@ export default function ReleaseContent() {
                 className="hidden w-full md:w-1/2 min-h-full mb-24 md:mb-0 md:flex justify-center items-center"
             >
                 <ImageComponent
-                    src={goodTimeCover}
-                    alt="Good Time CoverArt"
-                    className="w-80 rounded-2xl shadow-2xl shadow-[#FC90AD]/50"
+                    src={letItHappenCover}
+                    alt="Let It Happen CoverArt"
+                    className="w-80 rounded-2xl shadow-2xl shadow-[#EA6625]/50"
                 />
             </motion.div>
         </motion.div>
