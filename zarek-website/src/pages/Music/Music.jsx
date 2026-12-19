@@ -30,7 +30,7 @@ export default function Music() {
                     alt="Music Background"
                     className="hidden md:block -z-40 position absolute top-0 object-cover w-screen"
                 />
-                <div className="-z-20 absolute top-0 left-0 w-full h-full bg-[#FEC60003] md:bg-[#FEC60003]"></div>
+                <div className="-z-20 absolute top-0 left-0 w-full h-full bg-[#00000030] md:bg-[#00000030]"></div>
                 <Navbar />
                 <ReleaseContent />
                 <SpotifyContent />

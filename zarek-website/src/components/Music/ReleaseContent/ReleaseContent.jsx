@@ -29,7 +29,7 @@ export default function ReleaseContent() {
                 <ImageComponent
                     src={letItHappenCover}
                     alt="Let It Happen CoverArt"
-                    className="w-80 rounded-2xl shadow-2xl shadow-[#EA6625]/50"
+                    className="w-96 rounded-2xl shadow-2xl shadow-[#EA6625]/50"
                 />
             </motion.div>
         </motion.div>

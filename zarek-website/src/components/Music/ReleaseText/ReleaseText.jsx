@@ -4,7 +4,7 @@ import imgRelease from "../../../assets/img/Catalogo/let-it-happen-coverart.webp
 
 export default function ReleaseText() {
     return (
-        <div className="flex flex-col items-center md:items-start md:justify-center mt-5 md:my-0 h-max lg:h-2/4 lg:py-6 px-4 md:px-12 bg-black/70 backdrop-blur-sm md:rounded-[0_50px_50px_0] md:border-r-2">
+        <div className="flex flex-col items-center md:items-start md:justify-center mt-5 md:my-0 h-max lg:h-2/4 lg:py-6 px-4 md:px-12 bg-black/60 backdrop-blur-sm md:rounded-[0_50px_50px_0] md:border-r-2">
             <PageTitle
                 title="New release"
                 textPosition="start"
