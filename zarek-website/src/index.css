@@ -2,42 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- 2027 redesign fonts (self-hosted, latin subset) ---------- */
+
 @font-face {
-    font-family: 'Montserrat';
-    src: url(./assets/fonts/Montserrat-ExtraLight.ttf) format('truetype');
+    font-family: 'Oswald';
+    src: url(./assets/fonts/Oswald-SemiBold-latin.woff2) format('woff2');
     font-style: normal;
-    font-weight: 200;
+    font-weight: 600;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Montserrat';
-    src: url(./assets/fonts/Montserrat-Light.ttf) format('truetype');
+    font-family: 'Instrument Sans';
+    src: url(./assets/fonts/InstrumentSans-Variable-latin.woff2) format('woff2');
     font-style: normal;
-    font-weight: 300;
+    font-weight: 400 500;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Montserrat';
-    src: url(./assets/fonts/Montserrat-Regular.ttf) format('truetype');
+    font-family: 'DM Mono';
+    src: url(./assets/fonts/DMMono-Regular-latin.woff2) format('woff2');
     font-style: normal;
     font-weight: 400;
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'Montserrat';
-    src: url(./assets/fonts/Montserrat-Medium.ttf) format('truetype');
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
+/* ---------- Lenis (recommended base styles) ---------- */
+
+html.lenis,
+html.lenis body {
+    height: auto;
 }
 
-@font-face {
-    font-family: 'Montserrat';
-    src: url(./assets/fonts/Montserrat-Bold.ttf) format('truetype');
-    font-style: normal;
-    font-weight: bold;
-    font-display: swap;
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
 }

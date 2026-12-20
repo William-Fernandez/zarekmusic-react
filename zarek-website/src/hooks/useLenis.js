@@ -1,33 +1,37 @@
-import { useEffect } from 'react';
-import Lenis from 'lenis';
+import { useCallback, useContext } from "react";
+import { LenisContext } from "../context/contexts.js";
 
-const useLenis = () => {
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2, // Duración de la animación de scroll
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing function
-            direction: 'vertical', // Dirección del scroll ('vertical', 'horizontal')
-            gestureDirection: 'vertical', // Dirección del gesto ('vertical', 'horizontal')
-            smooth: true, // Habilita el scroll suave
-            mouseMultiplier: 1, // Multiplicador de la velocidad del mouse
-            smoothTouch: false, // Habilita el scroll suave en touch
-            touchMultiplier: 2, // Multiplicador de la velocidad en touch
-            infinite: false,
-        });
-
-        function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
-        }
-
-        requestAnimationFrame(raf);
-
-        return () => {
-            lenis.destroy(); // Limpia Lenis al desmontar el componente
-        };
-    }, []);
-
-    return null;
-};
+// Returns the shared Lenis instance (set up in components/SmoothScroll).
+const useLenis = () => useContext(LenisContext);
 
 export default useLenis;
+
+const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Smoothly scrolls to an element id, e.g. scrollToSection("music").
+export function useScrollToSection() {
+    const lenis = useLenis();
+
+    return useCallback(
+        (id, { immediate = false } = {}) => {
+            const target = document.getElementById(id);
+            if (!target) return false;
+
+            const instant = immediate || prefersReducedMotion();
+            if (lenis) {
+                // Lenis measures the page asynchronously; right after it starts
+                // (e.g. arriving on /#music) it may not know the page height yet.
+                lenis.resize();
+                lenis.scrollTo(target, { immediate: instant, force: true });
+            } else {
+                target.scrollIntoView({
+                    behavior: instant ? "auto" : "smooth",
+                });
+            }
+            return true;
+        },
+        [lenis],
+    );
+}

@@ -1,4 +1,4 @@
-import tePiensoCover from "../assets/img/Catalogo/Te-Pienso-Cover-Art.webp";
+import tePiensoCover from "../assets/img/Catalogo/Te-Pienso-Cover-Art-800.webp";
 import sentenciaCover from "../assets/img/Catalogo/SentenciaCoverart.webp";
 
 const bandcampData = [

@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { focusRing } from "../ui/SiteLink.jsx";
+
+// Sends to the existing endpoint; the server behind it is not in this repo.
+const ENDPOINT = "https://zarekmusic.com/api/send-email";
+
+const fieldLabel = "font-label text-label uppercase text-ink";
+const fieldInput =
+    "w-full border-0 border-b border-solid border-ink bg-transparent px-0 py-3 font-body text-[18px] leading-[26px] text-ink placeholder:text-ink/70 focus:border-amber focus:outline-none focus:ring-0";
 
 export default function ContactForm() {
     const [formData, setFormData] = useState({
@@ -19,7 +27,8 @@ export default function ContactForm() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!/^[a-zA-Z ]{2,}$/.test(formData.fullName)) {
+        // Same checks as before. Names may now include accents (e.g. "Fernández").
+        if (!/^[\p{L} '.-]{2,}$/u.test(formData.fullName.trim())) {
             setSubmissionMessage({
                 type: "error",
                 text: "Your name must be at least two letters long.",
@@ -43,44 +52,32 @@ export default function ContactForm() {
             return;
         }
 
-        console.log("handleSubmit se ha ejecutado");
         setIsSubmitting(true);
+        setSubmissionMessage(null);
 
         try {
-            console.log(
-                "Intentando enviar la petición a:",
-                "http://localhost:5000/api/send-email",
-            );
-            console.log("Datos a enviar:", formData);
-
-            const response = await fetch(
-                "https://zarekmusic.com/api/send-email",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(formData),
+            const response = await fetch(ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
                 },
-            );
+                body: JSON.stringify(formData),
+            });
 
             if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(
-                    errorData?.message || `Error: ${response.status}`,
-                );
+                const errorData = await response.json().catch(() => null);
+                throw new Error(errorData?.message || `Error: ${response.status}`);
             }
 
             setFormData({ fullName: "", email: "", message: "" });
             setSubmissionMessage({
                 type: "success",
-                text: "Mensaje enviado correctamente",
+                text: "Thanks, your message has been sent.",
             });
-        } catch (error) {
-            console.error("Error al enviar el formulario:", error);
+        } catch {
             setSubmissionMessage({
                 type: "error",
-                text: error.message || "Error al enviar el mensaje",
+                text: "Your message could not be sent. Please try again, or email zarekdj@gmail.com.",
             });
         } finally {
             setIsSubmitting(false);
@@ -88,89 +85,78 @@ export default function ContactForm() {
     };
 
     return (
-        <div>
-            {submissionMessage && (
-                <p
-                    role="status"
-                    aria-live="polite"
-                    className={`mb-4 text-center ${submissionMessage.type === "error" ? "text-red-800" : "text-green-900"}`}
-                >
-                    {submissionMessage.text}
-                </p>
-            )}
-            <div className="flex justify-center items-center">
-                <form
-                    onSubmit={handleSubmit}
-                    aria-busy={isSubmitting}
-                    className="max-w-2xl w-full bg-gray-600/80 pb-6 px-4 rounded-md text-white"
-                >
-                    <div className="flex flex-col md:flex-row w-full">
-                        <div className="mt-5 flex flex-col w-full drop-shadow-lg">
-                            <label
-                                htmlFor="fullName"
-                                className="w-72 font-semibold text-lg"
-                            >
-                                Full Name
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Enter your name"
-                                name="fullName"
-                                id="fullName"
-                                autoComplete="name"
-                                value={formData.fullName}
-                                onChange={handleChange}
-                                required
-                                className="text-black w-[17rem] h-11 border rounded-md p-2 mt-2 outline-none"
-                            />
-                        </div>
-                        <div className="mt-5 flex flex-col w-full drop-shadow-lg">
-                            <label
-                                htmlFor="email"
-                                className="w-[17rem] font-semibold text-lg"
-                            >
-                                E-mail Address
-                            </label>
-                            <input
-                                type="email"
-                                placeholder="Enter your email"
-                                name="email"
-                                id="email"
-                                autoComplete="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                                className="text-black w-[17rem] h-11 border rounded-md p-2 mt-2 outline-none"
-                            />
-                        </div>
-                    </div>
-                    <div className="mt-5 drop-shadow-lg">
-                        <label
-                            htmlFor="message"
-                            className="w-72 font-semibold text-lg"
-                        >
-                            Message
-                        </label>
-                        <textarea
-                            name="message"
-                            id="message"
-                            placeholder="Enter your message here..."
-                            value={formData.message}
-                            onChange={handleChange}
-                            required
-                            className="text-black w-full border rounded-md p-2 mt-2 h-20 resize-none outline-none"
-                        ></textarea>
-                    </div>
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        aria-disabled={isSubmitting}
-                        className="drop-shadow-lg w-full h-10 bg-[#4498B4] border-none rounded-lg text-white font-semibold mt-5 hover:bg-[#1A4F82] transition duration-200"
-                    >
-                        {isSubmitting ? "Sending..." : "Send Message"}
-                    </button>
-                </form>
+        <form
+            onSubmit={handleSubmit}
+            aria-busy={isSubmitting}
+            noValidate
+            className="flex w-full flex-col items-start gap-8"
+        >
+            <div className="flex w-full flex-col items-start gap-8 md:flex-row md:gap-6">
+                <div className="flex w-full flex-col items-start gap-1">
+                    <label htmlFor="fullName" className={fieldLabel}>
+                        Name
+                    </label>
+                    <input
+                        type="text"
+                        name="fullName"
+                        id="fullName"
+                        autoComplete="name"
+                        placeholder="Your name"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                        required
+                        className={fieldInput}
+                    />
+                </div>
+                <div className="flex w-full flex-col items-start gap-1">
+                    <label htmlFor="email" className={fieldLabel}>
+                        Email
+                    </label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className={fieldInput}
+                    />
+                </div>
             </div>
-        </div>
+            <div className="flex w-full flex-col items-start gap-1">
+                <label htmlFor="message" className={fieldLabel}>
+                    Message
+                </label>
+                <textarea
+                    name="message"
+                    id="message"
+                    rows={4}
+                    placeholder="Dates, venue, what you have in mind…"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    className={`${fieldInput} resize-none`}
+                    data-lenis-prevent
+                />
+            </div>
+            <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
+                <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`flex flex-none items-center justify-center bg-ink px-8 py-4 font-body text-[15px] font-medium leading-[20px] text-ground transition-colors duration-200 hover:bg-amber hover:text-ink disabled:cursor-wait disabled:opacity-70 ${focusRing}`}
+                >
+                    {isSubmitting ? "Sending…" : "Send message"}
+                </button>
+                <p role="status" aria-live="polite" className="font-body text-body text-ink">
+                    {submissionMessage && (
+                        <span className={submissionMessage.type === "error" ? "text-[#a3310a]" : ""}>
+                            {submissionMessage.text}
+                        </span>
+                    )}
+                </p>
+            </div>
+        </form>
     );
 }
